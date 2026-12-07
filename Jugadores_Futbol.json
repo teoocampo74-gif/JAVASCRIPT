@@ -1,0 +1,123 @@
+[
+  {
+    "nombre": "Lionel Messi",
+    "pais": "Argentina",
+    "posicion": "Delantero",
+    "equipo_actual": "Inter Miami CF",
+    "edad": 38,
+    "foto_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg"
+  },
+  {
+    "nombre": "Cristiano Ronaldo",
+    "pais": "Portugal",
+    "posicion": "Delantero",
+    "equipo_actual": "Al-Nassr F. C.",
+    "edad": 41,
+    "foto_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg"
+  },
+  {
+    "nombre": "Kylian Mbappé",
+    "pais": "Francia",
+    "posicion": "Delantero",
+    "equipo_actual": "Real Madrid C. F.",
+    "edad": 27,
+    "foto_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93129_%28cropped%29.jpg"
+  },
+  {
+    "nombre": "Erling Haaland",
+    "pais": "Noruega",
+    "posicion": "Delantero",
+    "equipo_actual": "Manchester City F. C.",
+    "edad": 25,
+    "foto_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Erling_Haaland_2023_%28cropped%29.jpg"
+  },
+  {
+    "nombre": "Vinícius Júnior",
+    "pais": "Brasil",
+    "posicion": "Extremo",
+    "equipo_actual": "Real Madrid C. F.",
+    "edad": 25,
+    "foto_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Vinicius_Junior_2021.jpg"
+  },
+  {
+    "nombre": "Kevin De Bruyne",
+    "pais": "Bélgica",
+    "posicion": "Centrocampista",
+    "equipo_actual": "Manchester City F. C.",
+    "edad": 34,
+    "foto_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Kevin_De_Bruyne_201807091.jpg"
+  },
+  {
+    "nombre": "Jude Bellingham",
+    "pais": "Inglaterra",
+    "posicion": "Centrocampista",
+    "equipo_actual": "Real Madrid C. F.",
+    "edad": 22,
+    "foto_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Jude_Bellingham_2024.jpg"
+  },
+  {
+    "nombre": "Luka Modrić",
+    "pais": "Croacia",
+    "posicion": "Centrocampista",
+    "equipo_actual": "Real Madrid C. F.",
+    "edad": 40,
+    "foto_url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Luka_Modric_2022.jpg"
+  },
+  {
+    "nombre": "Robert Lewandowski",
+    "pais": "Polonia",
+    "posicion": "Delantero",
+    "equipo_actual": "F. C. Barcelona",
+    "edad": 37,
+    "foto_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Robert_Lewandowski_2018.jpg"
+  },
+  {
+    "nombre": "Mohamed Salah",
+    "pais": "Egipto",
+    "posicion": "Extremo",
+    "equipo_actual": "Liverpool F. C.",
+    "edad": 33,
+    "foto_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Mohamed_Salah_2018.jpg"
+  },
+  {
+    "nombre": "Virgil van Dijk",
+    "pais": "Países Bajos",
+    "posicion": "Defensa",
+    "equipo_actual": "Liverpool F. C.",
+    "edad": 34,
+    "foto_url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Virgil_van_Dijk_2021.jpg"
+  },
+  {
+    "nombre": "Thibaut Courtois",
+    "pais": "Bélgica",
+    "posicion": "Portero",
+    "equipo_actual": "Real Madrid C. F.",
+    "edad": 33,
+    "foto_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Courtois_2018_%28cropped%29.jpg"
+  },
+  {
+    "nombre": "Rodri Hernández",
+    "pais": "España",
+    "posicion": "Centrocampista",
+    "equipo_actual": "Manchester City F. C.",
+    "edad": 29,
+    "foto_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Rodrigo_Hernandez_2024.jpg"
+  },
+  {
+    "nombre": "Lamine Yamal",
+    "pais": "España",
+    "posicion": "Extremo",
+    "equipo_actual": "F. C. Barcelona",
+    "edad": 18,
+    "foto_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Lamine_Yamal_2024.jpg"
+  },
+  {
+    "nombre": "Federico Valverde",
+    "pais": "Uruguay",
+    "posicion": "Centrocampista",
+    "equipo_actual": "Real Madrid C. F.",
+    "edad": 27,
+    "foto_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Federico_Valverde_2022.jpg"
+  }
+]
+

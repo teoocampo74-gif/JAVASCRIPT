@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjetas de Jugadores</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f9;
+            padding: 2rem;
+        }
+
+        /* Contenedor principal de todas las tarjetas */
+        #contenedor-jugadores {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Diseño de cada tarjeta según el boceto */
+        .tarjeta {
+            background-color: #ffffff;
+            border: 1px solid #bbb;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Sección 1: Nombre a la izquierda, Edad a la derecha */
+        .tarjeta-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid #bbb;
+            font-weight: bold;
+        }
+
+        .edad {
+            font-weight: normal;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* Sección 2: Contenedor de la Imagen */
+        .tarjeta-imagen {
+            width: 100%;
+            height: 250px;
+            border-bottom: 1px solid #bbb;
+            background-color: #e9ecef;
+        }
+
+        .tarjeta-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+
+        /* Sección 3: Posición, País y Equipo */
+        .tarjeta-footer {
+            padding: 0.5rem 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .fila-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+        }
+
+        .posicion {
+            font-weight: 600;
+            color: #0056b3;
+        }
+
+        .pais {
+            color: #555;
+        }
+
+        .equipo {
+            font-weight: bold;
+            color: #222;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="contenedor-jugadores"></div>
+
+    <script>
+        fetch('./Jugadores_Futbol.json')
+            .then(response => response.json())
+            .then(data => {
+                cargarDatos(data);
+            })
+            .catch(error => console.error('Error al cargar el JSON:', error));
+
+        function cargarDatos(data) {
+            const contenedor = document.getElementById('contenedor-jugadores');
+
+            data.forEach(jugador => {
+                const tarjeta = document.createElement('div');
+                tarjeta.classList.add('tarjeta');
+                
+                tarjeta.innerHTML = `
+                    <div class="tarjeta-header">
+                        <span class="nombre">${jugador.nombre}</span>
+                        <span class="edad">${jugador.edad} años</span>
+                    </div>
+                    <div class="tarjeta-imagen">
+                        <img src="${jugador.foto_url}" alt="Foto de ${jugador.nombre}">
+                    </div>
+                    <div class="tarjeta-footer">
+                        <div class="fila-info">
+                            <span class="posicion">${jugador.posicion}</span>
+                            <span class="pais">${jugador.pais}</span>
+                        </div>
+                        <div class="equipo">${jugador.equipo_actual}</div>
+                    </div>
+                `;
+
+                contenedor.appendChild(tarjeta);
+            });
+        }
+    </script>
+</body>
+</html>

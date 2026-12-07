@@ -1,203 +1,306 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agenda</title>
-       <style>
-       * {
-           box-sizing: border-box;
-           font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-       }
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
+        body {
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            min-height: 100vh;
+            flex-wrap: wrap;
+        }
 
-       body {
-           background-color: #f4f6f9;
-           margin: 0;
-           padding: 40px 20px;
-           display: flex;
-           justify-content: center;
-           align-items: center;
-           min-height: 100vh;
-       }
+        /* Contenedor principal (Formulario + Consola) */
+        .contenedor {
+            display: flex;
+            gap: 24px;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            max-width: 720px;
+            width: 100%;
+        }
 
+        /* Columna izquierda: Formulario */
+        .formulario {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
 
-       /* Contenedor principal que divide izquierda y derecha */
-       .contenedor {
-           display: flex;
-           gap: 24px;
-           background-color: #ffffff;
-           padding: 30px;
-           border-radius: 10px;
-           box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-           max-width: 800px;
-           width: 100%;
-       }
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
 
+        label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+        }
 
-       /* Columna izquierda: Formulario */
-       .formulario {
-           flex: 1;
-           display: flex;
-           flex-direction: column;
-           gap: 16px;
-       }
+        input {
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
 
+        input:focus {
+            border-color: #0066cc;
+        }
 
-       .campo {
-           display: flex;
-           flex-direction: column;
-           gap: 6px;
-       }
+        button {
+            margin-top: 6px;
+            padding: 12px;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
 
+        button:hover {
+            background-color: #0052a3;
+        }
 
-       label {
-           font-weight: 600;
-           font-size: 14px;
-           color: #333;
-       }
+        /* Columna derecha dentro del contenedor: Textarea (Consola) */
+        .panel-derecha {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
 
+        textarea {
+            flex: 1;
+            width: 100%;
+            min-height: 360px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background-color: #1e1e1e;
+            color: #00ff66;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 14px;
+            resize: none;
+            outline: none;
+        }
 
-       input {
-           padding: 10px 12px;
-           border: 1px solid #ccc;
-           border-radius: 6px;
-           font-size: 15px;
-           outline: none;
-           transition: border-color 0.2s;
-       }
+        /* Panel externo derecho: Tabla */
+        .panel-tabla {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
+        table {
+            background-color: #ffffff;
+            font-size: 16px;
+        }
 
-       input:focus {
-           border-color: #0066cc;
-       }
+        th, td {
+            padding: 6px 10px;
+        }
 
+        .btn-eliminar-fila {
+            margin-top: 0;
+            padding: 4px 10px;
+            font-size: 13px;
+            background-color: #dc3545;
+            border-radius: 4px;
+        }
 
-       button {
-           margin-top: 8px;
-           padding: 12px;
-           background-color: #0066cc;
-           color: white;
-           border: none;
-           border-radius: 6px;
-           font-size: 16px;
-           font-weight: 600;
-           cursor: pointer;
-           transition: background-color 0.2s;
-       }
+        .btn-eliminar-fila:hover {
+            background-color: #b02a37;
+        }
 
-
-       button:hover {
-           background-color: #0052a3;
-       }
-
-
-       /* Columna derecha: Textarea (Consola) */
-       .panel-derecha {
-           flex: 1;
-           display: flex;
-           flex-direction: column;
-           gap: 6px;
-       }
-
-
-       textarea {
-           flex: 1;
-           width: 100%;
-           min-height: 220px;
-           padding: 12px;
-           border: 1px solid #ccc;
-           border-radius: 6px;
-           background-color: #1e1e1e;
-           /* Estilo consola oscura */
-           color: #00ff66;
-           font-family: 'Consolas', 'Courier New', monospace;
-           font-size: 14px;
-           resize: none;
-           outline: none;
-       }
-
-
-       /* Responsivo: en celulares se apila uno debajo del otro */
-       @media (max-width: 650px) {
-           .contenedor {
-               flex-direction: column;
-           }
-       }
-   </style>
-
+        @media (max-width: 650px) {
+            .contenedor {
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
 <body>
-       <div class="contenedor">
-       <!-- Izquierda -->
-       <div class="formulario">
-           <div class="campo">
-               <label for="nombre">Nombre:</label>
-               <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" required>
-           </div>
+    <div class="contenedor">
+        <!-- Izquierda -->
+        <div class="formulario">
+            <div class="campo">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" required>
+            </div>
 
+            <div class="campo">
+                <label for="telefono">Teléfono:</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="Ej. 300 123 4567" required>
+            </div>
 
-           <div class="campo">
-               <label for="telefono">Teléfono:</label>
-               <input type="tel" id="telefono" name="telefono" placeholder="Ej. 300 123 4567" required>
-           </div>
+            <div class="campo">
+                <label for="barrio">Barrio:</label>
+                <input type="text" id="barrio" name="barrio" placeholder="Ej. El Poblado" required>
+            </div>
 
+            <button type="button" onclick="crearContacto()">Guardar</button>
+            <button type="button" onclick="buscarContacto()">Buscar</button>
+            <button type="button" onclick="editarContacto()">Editar</button>
+            <button type="button" onclick="eliminarContacto()">Eliminar</button>
+        </div>
 
-           <div class="campo">
-               <label for="barrio">Barrio:</label>
-               <input type="text" id="barrio" name="barrio" placeholder="Ej. El Poblado" required>
-           </div>
+        <!-- Centro: Salida / Consola -->
+        <div class="panel-derecha">
+            <label for="miconsola">Salida / Consola:</label>
+            <textarea id="miconsola" readonly placeholder="Aquí aparecerán los datos guardados..."></textarea>
+        </div>
+    </div>
 
+    <!-- Derecha: Tabla con 4 columnas -->
+    <div class="panel-tabla">
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Telefono</th>
+                    <th>Barrio</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody id="cuerpotabla">
+            </tbody>
+        </table>
+    </div>
 
-           <button type="button" onclick="crearContacto()">Guardar</button>
-           <button type="button" onclick="buscarContacto()">Buscar</button>
-           <button type="button" onclick="EditarContacto()">Editar</button>
-           <button type="button" onclick="eliminarContacto()">Eliminar</button>
+    <script>
+        let agenda = [];
 
-
-
-
-
-
-       </div>
-       <!-- Derecha -->
-       <div class="panel-derecha">
-           <label for="miconsola">Salida / Consola:</label>
-           <textarea id="miconsola" readonly placeholder="Aquí aparecerán los datos guardados..."></textarea>
-       </div>
-   </div>    
-</body>
-<script>
-    function crearContacto(){
-        let nom = document.getElementById('nombre').value 
-        let tel = document.getElementById('telefono').value
-        let bar = document.getElementById('barrio').value
-        if(nom.length > 0 && tel.length > 0 && bar.length > 0){
-            const contacto = {
-                nombre : nombre,
-                telefono : telefono,
-                barrio : barrio,
-            }
-            guardarContacto(contacto)
+        function mostrarAgendaEnConsola() {
+            const consola = document.getElementById('miconsola');
+            consola.value = agenda.map(c => 
+                `nombre: ${c.nombre}\ntelefono: ${c.telefono}\nbarrio: ${c.barrio}`
+            ).join('\n\n');
         }
-    }
 
+        function actualizarTabla() {
+            const tabla = document.getElementById('cuerpotabla');
+            tabla.innerHTML = '';
 
-    function guardarContacto(nuevoContacto){
-        agenda.push(nuevoContacto)
-    }
+            agenda.forEach((contacto, index) => {
+                const fila = document.createElement('tr');
 
-    function buscarContacto(nombre){
-        // con que funcion de las que vimos buscamos el contacto
-    }
+                const celdaNombre = document.createElement('td');
+                const celdaTelefono = document.createElement('td');
+                const celdaBarrio = document.createElement('td');
+                const celdaAccion = document.createElement('td');
 
+                celdaNombre.textContent = contacto.nombre;
+                celdaTelefono.textContent = contacto.telefono;
+                celdaBarrio.textContent = contacto.barrio;
 
-    function editarContacto(){
-        buscarContacto()
-    }
+                const botonBorrar = document.createElement('button');
+                botonBorrar.textContent = 'Eliminar';
+                botonBorrar.type = 'button';
+                botonBorrar.className = 'btn-eliminar-fila';
+                botonBorrar.onclick = function () {
+                    agenda.splice(index, 1);
+                    actualizarTabla();
+                    mostrarAgendaEnConsola();
+                };
 
-    function eliminarContacto(){
+                celdaAccion.appendChild(botonBorrar);
 
-    }
-</script>
+                fila.appendChild(celdaNombre);
+                fila.appendChild(celdaTelefono);
+                fila.appendChild(celdaBarrio);
+                fila.appendChild(celdaAccion);
+
+                tabla.appendChild(fila);
+            });
+        }
+
+        function crearContacto() {
+            const nom = document.getElementById('nombre').value.trim();
+            const tel = document.getElementById('telefono').value.trim();
+            const bar = document.getElementById('barrio').value.trim();
+
+            if (nom.length > 0 && tel.length > 0 && bar.length > 0) {
+                const contacto = {
+                    nombre: nom,
+                    telefono: tel,
+                    barrio: bar
+                };
+
+                agenda.push(contacto);
+                actualizarTabla();
+                mostrarAgendaEnConsola();
+
+                document.getElementById('nombre').value = '';
+                document.getElementById('telefono').value = '';
+                document.getElementById('barrio').value = '';
+            }
+        }
+
+        function buscarContacto() {
+            const nombreBuscado = document.getElementById('nombre').value.trim().toLowerCase();
+            const consola = document.getElementById('miconsola');
+
+            if (nombreBuscado === '') return;
+
+            const encontrado = agenda.find(c => c.nombre.toLowerCase() === nombreBuscado);
+
+            if (encontrado) {
+                document.getElementById('telefono').value = encontrado.telefono;
+                document.getElementById('barrio').value = encontrado.barrio;
+                consola.value = `nombre: ${encontrado.nombre}\ntelefono: ${encontrado.telefono}\nbarrio: ${encontrado.barrio}`;
+            } else {
+                consola.value = `No se encontró: ${document.getElementById('nombre').value}`;
+            }
+        }
+
+        function editarContacto() {
+            const nombreBuscado = document.getElementById('nombre').value.trim().toLowerCase();
+            const nuevoTel = document.getElementById('telefono').value.trim();
+            const nuevoBarrio = document.getElementById('barrio').value.trim();
+
+            const indice = agenda.findIndex(c => c.nombre.toLowerCase() === nombreBuscado);
+
+            if (indice !== -1 && nuevoTel !== '' && nuevoBarrio !== '') {
+                agenda[indice].telefono = nuevoTel;
+                agenda[indice].barrio = nuevoBarrio;
+                actualizarTabla();
+                mostrarAgendaEnConsola();
+            }
+        }
+
+        function eliminarContacto() {
+            const nombreBuscado = document.getElementById('nombre').value.trim().toLowerCase();
+            const indice = agenda.findIndex(c => c.nombre.toLowerCase() === nombreBuscado);
+
+            if (indice !== -1) {
+                agenda.splice(indice, 1);
+                actualizarTabla();
+                mostrarAgendaEnConsola();
+            }
+        }
+    </script>
+</body>
 </html>
